@@ -7,9 +7,9 @@ from collections.abc import Iterable
 from .utils import make_args_iterable
 from .client import inject_client
 
-class SegmentCriteria:
+class NeuronCriteria:
     """
-    Specifies which fields to filter by when searching for a Segment (or Neuron).
+    Specifies which fields to filter by when searching for a Neuron (or Segment).
     This class does not send queries itself, but you use it to specify search
     criteria for various query functions.
     """
@@ -46,7 +46,7 @@ class SegmentCriteria:
         Args:
             matchvar (str):
                 An arbitrary cypher variable name to use when this
-                ``SegmentCriteria`` is used to construct cypher queries.
+                ``NeuronCriteria`` is used to construct cypher queries.
                 To help catch errors (such as accidentally passing a ``type`` or
                 ``instance`` name in the wrong argument position), we require that
                 ``matchvar`` begin with a lowercase letter.
@@ -201,7 +201,7 @@ class SegmentCriteria:
         Implement comparison between criteria.
         Note: 'matchvar' is not considered during the comparison.
         """
-        if not isinstance(value, SegmentCriteria):
+        if not isinstance(value, NeuronCriteria):
             return NotImplemented
 
         # Return True if it's the exact same object
@@ -236,7 +236,7 @@ class SegmentCriteria:
 
     def __repr__(self):
         # Show all non-default constructor args
-        s = f'SegmentCriteria("{self.matchvar}"'
+        s = f'NeuronCriteria("{self.matchvar}"'
         
         if len(self.bodyId):
             s += f", bodyId={list(self.bodyId)}"
@@ -297,7 +297,7 @@ class SegmentCriteria:
     def basic_exprs(self):
         """
         Return the list of expressions that correspond
-        to the members in this SegmentCriteria object.
+        to the members in this NeuronCriteria object.
         They're intended be combined (via 'AND') in
         the WHERE clause of a cypher query.
         """
@@ -374,7 +374,7 @@ class SegmentCriteria:
     @classmethod
     def combined_conditions(cls, segment_conditions, vars=None, prefix=0, comments=True):
         """
-        Combine the conditions from multiple SegmentCriteria into a single string,
+        Combine the conditions from multiple NeuronCriteria into a single string,
         putting the "cheap" conditions first and the "expensive" conditions last.
         (That is, basic conditions first and the directed ROI conditions last.)
         """
@@ -501,6 +501,10 @@ class SegmentCriteria:
         return indent(conditions, prefix)[len(prefix):]
 
 
+#: Same as ``NeuronCriteria``.  This name is deprecated, but kept for backwards compatibility.
+SegmentCriteria = NeuronCriteria
+
+
 def where_expr(field, values, regex=False, matchvar='n'):
     """
     Return an expression to match a particular
@@ -533,3 +537,5 @@ def where_expr(field, values, regex=False, matchvar='n'):
     # ['some_val', None, 'some_other']
     values = [*filter(lambda v: v is not None, values)]
     return f"{matchvar}.{field} in {[*values]} OR NOT exists({matchvar}.{field})"
+
+

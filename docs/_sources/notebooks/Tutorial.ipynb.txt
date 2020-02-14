@@ -2688,10 +2688,10 @@
    "source": [
     "### Neuron Search Criteria\n",
     "\n",
-    "Specify neurons of interest via a [SegmentCriteria][SegmentCriteria] object.\n",
+    "Specify neurons of interest via a [NeuronCriteria][NeuronCriteria] object.\n",
     "For instance, you can select neurons by `bodyId`, `type`, or ROIs in which they contain synapses.\n",
     "\n",
-    "[SegmentCriteria]: https://connectome-neuprint.github.io/neuprint-python/docs/segmentcriteria.html"
+    "[NeuronCriteria]: https://connectome-neuprint.github.io/neuprint-python/docs/neuroncriteria.html"
    ]
   },
   {
@@ -2700,22 +2700,22 @@
    "metadata": {},
    "outputs": [],
    "source": [
-    "from neuprint import SegmentCriteria as SC\n",
+    "from neuprint import NeuronCriteria as NC\n",
     "\n",
     "# Example: Select a specific body\n",
-    "criteria = SC(bodyId=387023620)\n",
+    "criteria = NC(bodyId=387023620)\n",
     "\n",
     "# Example: Select several bodies\n",
-    "criteria = SC(bodyId=[387023620, 387364605, 416642425])\n",
+    "criteria = NC(bodyId=[387023620, 387364605, 416642425])\n",
     "\n",
     "# Example: Select bodies by type name pattern\n",
-    "criteria = SC(type='PEN.*', regex=True)\n",
+    "criteria = NC(type='PEN.*', regex=True)\n",
     "\n",
     "# Example: Select bodies by region (input or output)\n",
-    "criteria = SC(rois=['PB', 'EB'])\n",
+    "criteria = NC(rois=['PB', 'EB'])\n",
     "\n",
     "# Example: Select traced neurons which intersect the PB ROI with at least 100 inputs (PSDs).\n",
-    "criteria = SC(inputRois=['PB'], min_roi_inputs=100, status='Traced', cropped=False)"
+    "criteria = NC(inputRois=['PB'], min_roi_inputs=100, status='Traced', cropped=False)"
    ]
   },
   {
@@ -3117,7 +3117,7 @@
     "\n",
     "[fetch_adjacencies]: https://connectome-neuprint.github.io/neuprint-python/docs/queries.html#neuprint.queries.fetch_adjacencies\n",
     "\n",
-    "The \"source\" and/or \"target\" neurons are selected using `SegmentCriteria`.  Additional parameters allow you to filter by connection strength or ROI. Two DataFrames are returned, for neuron properties and per-ROI connection strengths."
+    "The \"source\" and/or \"target\" neurons are selected using `NeuronCriteria`.  Additional parameters allow you to filter by connection strength or ROI. Two DataFrames are returned, for neuron properties and per-ROI connection strengths."
    ]
   },
   {
@@ -3126,16 +3126,16 @@
    "metadata": {},
    "outputs": [],
    "source": [
-    "from neuprint import fetch_adjacencies, SegmentCriteria as SC\n",
+    "from neuprint import fetch_adjacencies, NeuronCriteria as NC\n",
     "\n",
     "# Example: Fetch all downstream connections FROM a set of neurons\n",
-    "neuron_df, conn_df = fetch_adjacencies(SC(bodyId=[387023620, 387364605, 416642425]), None)\n",
+    "neuron_df, conn_df = fetch_adjacencies(NC(bodyId=[387023620, 387364605, 416642425]), None)\n",
     "\n",
     "# Example: Fetch all upstream connections TO a set of neurons\n",
-    "neuron_df, conn_df = fetch_adjacencies(None, SC(bodyId=[387023620, 387364605, 416642425]))\n",
+    "neuron_df, conn_df = fetch_adjacencies(None, NC(bodyId=[387023620, 387364605, 416642425]))\n",
     "\n",
     "# Example: Fetch all direct connections between a set of upstream neurons and downstream neurons\n",
-    "neuron_df, conn_df = fetch_adjacencies(SC(type='Delta.*', regex=True), SC(type='PEN.*', regex=True))"
+    "neuron_df, conn_df = fetch_adjacencies(NC(type='Delta.*', regex=True), NC(type='PEN.*', regex=True))"
    ]
   },
   {
@@ -3869,7 +3869,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "Fetch synapses for a set of bodies using `SegmentCriteria`, and optionally apply additional filtering with `SynapseCriteria`."
+    "Fetch synapses for a set of bodies using `NeuronCriteria`, and optionally apply additional filtering with `SynapseCriteria`."
    ]
   },
   {
@@ -3878,10 +3878,10 @@
    "metadata": {},
    "outputs": [],
    "source": [
-    "from neuprint import fetch_synapses, SegmentCriteria as SC, SynapseCriteria as SynC\n",
+    "from neuprint import fetch_synapses, NeuronCriteria as NC, SynapseCriteria as SC\n",
     "\n",
-    "neuron_criteria = SC(status='Traced', type='FB4Y', cropped=False, inputRois=['EB'], min_roi_inputs=100, min_pre=400)\n",
-    "eb_tbar_criteria = SynC(rois='EB', type='pre', primary_only=True)\n",
+    "neuron_criteria = NC(status='Traced', type='FB4Y', cropped=False, inputRois=['EB'], min_roi_inputs=100, min_pre=400)\n",
+    "eb_tbar_criteria = SC(rois='EB', type='pre', primary_only=True)\n",
     "eb_tbars = fetch_synapses(neuron_criteria, eb_tbar_criteria)"
    ]
   },
@@ -3959,7 +3959,7 @@
    "source": [
     "### Synapse Connections\n",
     "\n",
-    "Here, we fetch all synapse-synapse connections from a set of neurons.  Provide a `SegmentCriteria` for the source or target neurons (or both) to filter the neurons of interest, and optionally filter the synapses themselves via [SynapseCriteria][].\n",
+    "Here, we fetch all synapse-synapse connections from a set of neurons.  Provide a `NeuronCriteria` for the source or target neurons (or both) to filter the neurons of interest, and optionally filter the synapses themselves via [SynapseCriteria][].\n",
     "\n",
     "[SynapseCriteria]: https://connectome-neuprint.github.io/neuprint-python/docs/synapsecriteria.html"
    ]
@@ -4107,7 +4107,7 @@
    ],
    "source": [
     "from neuprint import fetch_synapse_connections\n",
-    "eb_syn_criteria = SynC(rois='EB', primary_only=True)\n",
+    "eb_syn_criteria = SC(rois='EB', primary_only=True)\n",
     "eb_conns = fetch_synapse_connections(neuron_criteria, None, eb_syn_criteria)\n",
     "eb_conns.head()"
    ]
@@ -4142,7 +4142,7 @@
    ],
    "source": [
     "# Retrieve the types of the post-synaptic neurons\n",
-    "post_neurons, _ = fetch_neurons(SC(bodyId=eb_conns['bodyId_post'].unique()))\n",
+    "post_neurons, _ = fetch_neurons(NC(bodyId=eb_conns['bodyId_post'].unique()))\n",
     "eb_conns = merge_neuron_properties(post_neurons, eb_conns, 'type')\n",
     "\n",
     "top5_counts = eb_conns['type_post'].value_counts().head(5)\n",
@@ -4508,7 +4508,7 @@
     "from neuprint.client import setup_debug_logging\n",
     "setup_debug_logging()\n",
     "\n",
-    "synapses = fetch_synapses(SC(bodyId=5813027016), SynC(rois='EB', type='post'))"
+    "synapses = fetch_synapses(NC(bodyId=5813027016), SC(rois='EB', type='post'))"
    ]
   }
  ],

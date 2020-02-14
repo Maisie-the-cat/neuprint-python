@@ -8,7 +8,7 @@
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>SegmentCriteria &mdash; neuprint-python 0.4.3 documentation</title>
+  <title>NeuronCriteria &mdash; neuprint-python 0.4.4+2.gb5ab1ad documentation</title>
   
 
   
@@ -26,6 +26,7 @@
         <script type="text/javascript" src="_static/doctools.js"></script>
         <script type="text/javascript" src="_static/language_data.js"></script>
         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script type="text/javascript" src="https://unpkg.com/@jupyter-widgets/html-manager@^0.18.0/dist/embed-amd.js"></script>
     
     <script type="text/javascript" src="_static/js/theme.js"></script>
 
@@ -62,7 +63,7 @@
             
             
               <div class="version">
-                0.4.3
+                0.4.4+2.gb5ab1ad
               </div>
             
           
@@ -92,7 +93,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="api.html">API</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="client.html">Client</a></li>
 <li class="toctree-l2"><a class="reference internal" href="queries.html">Common Queries</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">SegmentCriteria</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">NeuronCriteria</a></li>
 <li class="toctree-l2"><a class="reference internal" href="synapsecriteria.html">SynapseCriteria</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin.html">Admin Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utils.html">Utilities</a></li>
@@ -148,13 +149,13 @@
         
           <li><a href="api.html">API</a> &raquo;</li>
         
-      <li>SegmentCriteria</li>
+      <li>NeuronCriteria</li>
     
     
       <li class="wy-breadcrumbs-aside">
         
             
-            <a href="_sources/segmentcriteria.rst.txt" rel="nofollow"> View page source</a>
+            <a href="_sources/neuroncriteria.rst.txt" rel="nofollow"> View page source</a>
           
         
       </li>
@@ -191,14 +192,32 @@
     text-align: unset;
 }
 </style>
-<div class="section" id="segmentcriteria">
-<span id="id1"></span><h1>SegmentCriteria<a class="headerlink" href="#segmentcriteria" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="neuroncriteria">
+<span id="id1"></span><h1>NeuronCriteria<a class="headerlink" href="#neuroncriteria" title="Permalink to this headline">¶</a></h1>
 <dl class="class">
-<dt id="neuprint.SegmentCriteria">
-<em class="property">class </em><code class="descclassname">neuprint.</code><code class="descname">SegmentCriteria</code><span class="sig-paren">(</span><em>matchvar='n'</em>, <em>*</em>, <em>bodyId=None</em>, <em>instance=None</em>, <em>type=None</em>, <em>regex=False</em>, <em>status=None</em>, <em>cropped=None</em>, <em>min_pre=0</em>, <em>min_post=0</em>, <em>rois=None</em>, <em>inputRois=None</em>, <em>outputRois=None</em>, <em>min_roi_inputs=1</em>, <em>min_roi_outputs=1</em>, <em>label='Neuron'</em>, <em>roi_req='all'</em>, <em>client=None</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/neuprint/segmentcriteria.html#SegmentCriteria"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#neuprint.SegmentCriteria" title="Permalink to this definition">¶</a></dt>
-<dd><p>Specifies which fields to filter by when searching for a Segment (or Neuron).
+<dt id="neuprint.NeuronCriteria">
+<em class="property">class </em><code class="descclassname">neuprint.</code><code class="descname">NeuronCriteria</code><span class="sig-paren">(</span><em>matchvar='n'</em>, <em>*</em>, <em>bodyId=None</em>, <em>instance=None</em>, <em>type=None</em>, <em>regex=False</em>, <em>status=None</em>, <em>cropped=None</em>, <em>min_pre=0</em>, <em>min_post=0</em>, <em>rois=None</em>, <em>inputRois=None</em>, <em>outputRois=None</em>, <em>min_roi_inputs=1</em>, <em>min_roi_outputs=1</em>, <em>label='Neuron'</em>, <em>roi_req='all'</em>, <em>client=None</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/neuprint/neuroncriteria.html#NeuronCriteria"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#neuprint.NeuronCriteria" title="Permalink to this definition">¶</a></dt>
+<dd><p>Specifies which fields to filter by when searching for a Neuron (or Segment).
 This class does not send queries itself, but you use it to specify search
 criteria for various query functions.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>For simple queries involving only particular bodyId(s) or type(s)/instance(s),
+you can usually just pass the <code class="docutils literal notranslate"><span class="pre">bodyId</span></code> or <code class="docutils literal notranslate"><span class="pre">type</span></code> to the query function,
+without constructing a full <code class="docutils literal notranslate"><span class="pre">NeuronCriteria</span></code>.</p>
+<div class="last highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">neuprint</span> <span class="kn">import</span> <span class="n">fetch_neurons</span><span class="p">,</span> <span class="n">NeuronCriteria</span> <span class="k">as</span> <span class="n">NC</span>
+
+<span class="c1"># Equivalent</span>
+<span class="n">neuron_df</span><span class="p">,</span> <span class="n">conn_df</span> <span class="o">=</span> <span class="n">fetch_neurons</span><span class="p">(</span><span class="n">NC</span><span class="p">(</span><span class="n">bodyId</span><span class="o">=</span><span class="mi">329566174</span><span class="p">))</span>
+<span class="n">neuron_df</span><span class="p">,</span> <span class="n">conn_df</span> <span class="o">=</span> <span class="n">fetch_neurons</span><span class="p">(</span><span class="mi">329566174</span><span class="p">)</span>
+
+<span class="c1"># Equivalent</span>
+<span class="c1"># (Criteria is satisfied if either type or instance matches.)</span>
+<span class="n">neuron_df</span><span class="p">,</span> <span class="n">conn_df</span> <span class="o">=</span> <span class="n">fetch_neurons</span><span class="p">(</span><span class="n">NC</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;OA-VPM3&quot;</span><span class="p">,</span> <span class="n">instance</span><span class="o">=</span><span class="s2">&quot;OA-VPM3&quot;</span><span class="p">))</span>
+<span class="n">neuron_df</span><span class="p">,</span> <span class="n">conn_df</span> <span class="o">=</span> <span class="n">fetch_neurons</span><span class="p">(</span><span class="s2">&quot;OA-VPM3&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
 <p>Except for <code class="docutils literal notranslate"><span class="pre">matchvar</span></code>, all parameters must be passed as keyword arguments.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -220,18 +239,23 @@ one (<code class="docutils literal notranslate"><span class="pre">any</span></co
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>matchvar</strong> (<em>str</em>) – An arbitrary cypher variable name to use when this
-<code class="docutils literal notranslate"><span class="pre">SegmentCriteria</span></code> is used to construct cypher queries.
+<code class="docutils literal notranslate"><span class="pre">NeuronCriteria</span></code> is used to construct cypher queries.
 To help catch errors (such as accidentally passing a <code class="docutils literal notranslate"><span class="pre">type</span></code> or
 <code class="docutils literal notranslate"><span class="pre">instance</span></code> name in the wrong argument position), we require that
 <code class="docutils literal notranslate"><span class="pre">matchvar</span></code> begin with a lowercase letter.</li>
 <li><strong>bodyId</strong> (<em>int</em><em> or </em><em>list of ints</em>) – List of bodyId values.</li>
 <li><strong>instance</strong> (<em>str</em><em> or </em><em>list of str</em>) – If <code class="docutils literal notranslate"><span class="pre">regex=True</span></code>, then the instance will be matched as a regular expression.
-Otherwise, only exact matches are found.</li>
+Otherwise, only exact matches are found. To search for neurons with no instance
+at all, use <code class="docutils literal notranslate"><span class="pre">instance=[None]</span></code>. If both <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">instance</span></code> criteria are
+supplied, any neuron that matches EITHER criteria will match the overall criteria.</li>
 <li><strong>type</strong> (<em>str</em><em> or </em><em>list of str</em>) – If <code class="docutils literal notranslate"><span class="pre">regex=True</span></code>, then the type will be matched as a regular expression.
-Otherwise, only exact matches are found.</li>
+Otherwise, only exact matches are found. To search for neurons with no type
+at all, use <code class="docutils literal notranslate"><span class="pre">type=[None]</span></code>. If both <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">instance</span></code> criteria are
+supplied, any neuron that matches EITHER criteria will match the overall criteria.</li>
 <li><strong>regex</strong> (<em>bool</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the <code class="docutils literal notranslate"><span class="pre">instance</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> arguments will be interpreted as
 regular expressions, rather than exact match strings.</li>
-<li><strong>status</strong> (<em>str</em><em> or </em><em>list of str</em>) – </li>
+<li><strong>status</strong> (<em>str</em><em> or </em><em>list of str</em>) – Matches for the neuron <code class="docutils literal notranslate"><span class="pre">status</span></code> field.  To search for neurons with no status
+at all, use <code class="docutils literal notranslate"><span class="pre">status=[None]</span></code>.</li>
 <li><strong>cropped</strong> (<em>bool</em>) – If given, restrict results to neurons that are cropped or not.</li>
 <li><strong>min_pre</strong> (<em>int</em>) – Exclude neurons that don’t have at least this many t-bars (outputs) overall,
 regardless of how many t-bars exist in any particular ROI.</li>
@@ -259,6 +283,12 @@ If not provided, the global default <code class="docutils literal notranslate"><
 </tr>
 </tbody>
 </table>
+</dd></dl>
+
+<dl class="data">
+<dt id="neuprint.SegmentCriteria">
+<code class="descclassname">neuprint.</code><code class="descname">SegmentCriteria</code><em class="property"> = &lt;class 'neuprint.neuroncriteria.NeuronCriteria'&gt;</em><a class="headerlink" href="#neuprint.SegmentCriteria" title="Permalink to this definition">¶</a></dt>
+<dd><p>Same as <code class="docutils literal notranslate"><span class="pre">NeuronCriteria</span></code>.  This name is deprecated, but kept for backwards compatibility.</p>
 </dd></dl>
 
 </div>

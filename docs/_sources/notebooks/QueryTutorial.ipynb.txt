@@ -1928,7 +1928,7 @@
     "criteria = NC(type='PEN(PB06)_b_L4')\n",
     "\n",
     "# Example: Select bodies by type name pattern\n",
-    "criteria = NC(type='PEN.*', regex=True)\n",
+    "criteria = NC(type='PEN.*')\n",
     "\n",
     "# Example: Select bodies by region (input or output)\n",
     "criteria = NC(rois=['PB', 'EB'])\n",
@@ -2390,7 +2390,7 @@
     "neuron_df, conn_df = fetch_adjacencies(None, [387023620, 387364605, 416642425])\n",
     "\n",
     "# Example: Fetch all direct connections between a set of upstream neurons and downstream neurons\n",
-    "neuron_df, conn_df = fetch_adjacencies(NC(type='Delta.*', regex=True), NC(type='PEN.*', regex=True))"
+    "neuron_df, conn_df = fetch_adjacencies(NC(type='Delta.*'), NC(type='PEN.*'))"
    ]
   },
   {
@@ -3817,7 +3817,7 @@
    "name": "python",
    "nbconvert_exporter": "python",
    "pygments_lexer": "ipython3",
-   "version": "3.7.10"
+   "version": "3.7.12"
   }
  },
  "nbformat": 4,
